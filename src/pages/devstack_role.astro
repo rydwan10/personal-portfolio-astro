@@ -1,0 +1,84 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { ArrowRight } from "lucide-react";
+---
+
+<Layout title="DevStack Role - Muhammad Rydwan">
+    <div
+        class="flex flex-col md:flex-row justify-between items-center gap-6 mx-auto max-w-4xl px-4 pt-16"
+    >
+        <div class="text-center md:text-left">
+            <h2 class="text-3xl font-bold mb-4">Educator &amp; Parent Apps</h2>
+            <a
+                href="https://devstack.com.au"
+                class="text-xl font-semibold text-muted-foreground flex items-center justify-center md:justify-start gap-2"
+            >
+                Go to DevStack Website
+                <ArrowRight />
+            </a>
+        </div>
+        <div class="flex flex-wrap justify-center md:justify-end gap-2 max-w-md">
+                <div
+                    class="px-4 py-2 bg-white/10 backdrop-blur-sm border border-white/20 rounded-xl text-lg flex items-center"
+                >
+                    <i class="devicon-flutter-plain colored mr-2 text-xl"></i>
+                    Flutter
+                </div>
+                <div
+                    class="px-4 py-2 bg-white/10 backdrop-blur-sm border border-white/20 rounded-xl text-lg flex items-center"
+                >
+                    <i class="devicon-dotnetcore-plain colored mr-2 text-xl"></i>
+                    .NET
+                </div>
+                <div
+                    class="px-4 py-2 bg-white/10 backdrop-blur-sm border border-white/20 rounded-xl text-lg flex items-center"
+                >
+                    <i class="devicon-azure-plain colored mr-2 text-xl"></i>
+                    Azure
+                </div>
+                <div
+                    class="px-4 py-2 bg-white/10 backdrop-blur-sm border border-white/20 rounded-xl text-lg flex items-center"
+                >
+                    <i class="devicon-firebase-plain colored mr-2 text-xl"></i>
+                    Firebase
+                </div>
+        </div>
+    </div>
+    <main class="mx-auto max-w-2xl px-4 py-16">
+        <h1 class="text-4xl font-bold mb-6">
+            DevStack: My Role & Contributions
+        </h1>
+        <p class="mb-6 text-lg text-muted-foreground">
+            As a <span class="font-semibold">Senior Software Engineer (Mobile)</span>
+            at <span class="font-semibold">DevStack</span>, I work remotely with an
+            Australian education client's team to build and ship Flutter Educator
+            and Parent apps on a .NET backend with Keycloak authentication, hosted
+            on Azure.
+        </p>
+        <ul class="list-disc pl-6 space-y-3 mb-8">
+            <li>
+                <span class="font-medium">Designed the push notification architecture</span>
+                with .NET and Firebase Cloud Messaging, choosing it over Azure
+                Notification Hubs for lower cost and simpler operations, and implemented
+                it end to end.
+            </li>
+            <li>
+                <span class="font-medium">Built and maintained release pipelines</span>
+                for iOS and Android in Azure DevOps, resolving provisioning-profile
+                conflicts and improving Android build performance.
+            </li>
+            <li>
+                <span class="font-medium">Defined the team's release strategy</span>
+                covering branching, tagging, app versions and build numbers.
+            </li>
+            <li>
+                <span class="font-medium">Led the apps' first App Store and Google Play launches</span>
+                from store setup through to app review with client stakeholders.
+            </li>
+            <li>
+                <span class="font-medium">Strengthened app security</span>
+                by replacing plaintext environment config with compile-time secrets.
+            </li>
+        </ul>
+    </main>
+</Layout>

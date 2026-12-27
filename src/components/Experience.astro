@@ -4,6 +4,7 @@ import AnimatedContent from "@/bits/AnimatedContent/AnimatedContent";
 import { Button } from "./ui/button";
 import { ArrowRight, FileDown } from "lucide-react";
 import { Image } from "astro:assets";
+import IcDevstack from "@/images/react_svg/ic_devstack";
 import IcRekuDark from "@/images/react_svg/ic_reku_dark";
 import IcRekuLight from "@/images/react_svg/ic_reku_light";
 import IcBnisDark from "@/images/react_svg/ic_bnis_dark";
@@ -12,6 +13,52 @@ import IcAndalDark from "@/images/react_svg/ic_andal_dark";
 import IcAndalLight from "@/images/react_svg/ic_andal_light";
 
 const experiences = [
+    {
+        lightLogo: IcDevstack,
+        darkLogo: IcDevstack,
+        techStack: [
+            {
+                name: "Flutter",
+                icon: "devicon-flutter-plain colored mr-2 text-xl",
+            },
+            {
+                name: "Dart",
+                icon: "devicon-dart-plain colored mr-2 text-xl",
+            },
+            {
+                name: ".NET",
+                icon: "devicon-dotnetcore-plain colored mr-2 text-xl",
+            },
+            {
+                name: "Azure",
+                icon: "devicon-azure-plain colored mr-2 text-xl",
+            },
+            {
+                name: "Azure DevOps",
+                icon: "devicon-azuredevops-plain colored mr-2 text-xl",
+            },
+            {
+                name: "Firebase",
+                icon: "devicon-firebase-plain colored mr-2 text-xl",
+            },
+            {
+                name: "Git",
+                icon: "devicon-git-plain colored mr-2 text-xl",
+            },
+        ],
+        company: "DevStack",
+        companyUrl: "https://devstack.com.au/",
+        role: "Senior Software Engineer (Mobile)",
+        duration: "November 2025 - Present",
+        location: "Remote (Australia-based company)",
+        achievements: [
+            "Embedded with an Australian education client to build and ship Flutter Educator and Parent apps on a .NET backend.",
+            "Designed and implemented the push notification architecture end to end with .NET and Firebase Cloud Messaging.",
+            "Built and maintained iOS and Android release pipelines in Azure DevOps and defined the team's release strategy.",
+            "Led the apps' first App Store and Google Play launches.",
+        ],
+        role_url: "/devstack_role/",
+    },
     {
         lightLogo: IcBnisLight,
         darkLogo: IcBnisDark,
@@ -47,15 +94,15 @@ const experiences = [
         ],
         company: "PT BNI Sekuritas",
         companyUrl: "https://www.bnisekuritas.co.id/",
-        role: "Mobile Developer",
-        duration: "September 2024 - Present",
+        role: "Lead Mobile Developer",
+        duration: "September 2024 - October 2025",
         location: "South Jakarta, Indonesia",
         achievements: [
-            "Contributor and one of Team Lead of new BIONS Mobile App, a trading application built with Flutter.",
-            "Proficient in Flutter, SDLC, and Git for efficient app development.",
-            "Skilled in designing and implementing user-centric trading features.",
-            "Experienced in mentoring teams and driving agile development processes.",
-            "Passionate about building scalable and innovative mobile applications.",
+            "Led a team of mobile developers building the new version of the BIONS stock trading application with Flutter, ensuring performance and scalability on iOS and Android.",
+            "Designed and implemented user-centric interfaces, collaborating closely with the design and product teams.",
+            "Integrated third-party security SDKs to safeguard sensitive financial data.",
+            "Streamlined backend communication through secure and efficient API integrations.",
+            "Mentored and guided team members and reviewed code on GitLab.",
         ],
         role_url: "/bnis_role/",
     },
@@ -98,10 +145,11 @@ const experiences = [
         duration: "August 2022 - June 2024",
         location: "South Jakarta, Indonesia",
         achievements: [
-            "Contribute to maintain and enhancing new feature on Reku (Rekeningku) crypto trading marketplace mobile application using Flutter",
-            "Developing the Reku (Rekeningku) mobile application",
-            "Contribute to developing new product that Reku will release",
-            "Testing and bug fixing the Reku (Rekeningku) mobile application",
+            "Engineered a crypto trading platform using Flutter, ensuring performance and scalability on iOS and Android.",
+            "Designed and implemented intuitive user interfaces, collaborating closely with the design team.",
+            "Collaborated with the product team to integrate business logic and align features with business goals.",
+            "Integrated secure and efficient APIs for seamless backend communication.",
+            "Improved project structure and existing code quality with cross-functional teams, resulting in a faster release cycle.",
         ],
         role_url: "/reku_role/",
     },
@@ -142,14 +190,16 @@ const experiences = [
                 icon: "devicon-apachekafka-plain  mr-2 text-xl",
             },
         ],
-        company: "Andal Software",
+        company: "Andal Software Sejahtera",
         companyUrl: "https://andalsoftware.com/",
         role: "Fullstack Developer",
-        duration: "February 2021 - July 2022",
+        duration: "February 2021 - August 2022",
         location: "Central Jakarta, Indonesia",
         achievements: [
-            "Contribute to developing HRIS Web-based Software called Andal Kharisma using ASP .NET Web API as Service and Angular as Frontend",
-            "Developing API for the Angular Web Frontend and for the Mobile Application called Andal Connect",
+            "Developed and maintained backend services using ASP.NET Core API, ensuring robust and scalable server-side logic.",
+            "Built and optimized front-end components using Angular 10, integrating business logic with the backend.",
+            "Collaborated with a cross-functional team to integrate and enhance features across the platform.",
+            "Participated in code reviews, debugging, and performance optimization.",
         ],
         role_url: "/andal_role/",
     },
