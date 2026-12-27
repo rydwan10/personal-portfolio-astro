@@ -1,89 +1,71 @@
 ---
-import SpotlightCard from "@/bits/SpotlightCard/SpotlightCard";
-import {
-    Card,
-    CardHeader,
-    CardTitle,
-    CardDescription,
-    CardContent,
-} from "./ui/card";
-import Threads from "@/bits/Threads/Threads";
 import { Image } from "astro:assets";
-import AnimatedContent from "@/bits/AnimatedContent/AnimatedContent";
-
 import binus from "@/images/binus.png";
 import dumbways from "@/images/dumbways.png";
-import bakal from "@/images/bakal.png";
+import bantarkalong from "@/images/bakal.png";
 
-const education = [
-    {
-        logo: binus,
-        institution: "BINUS University",
-        location: "Online | Malang, Indonesia",
-        degree: "Bachelor of Information Systems",
-        duration: "June 2022 - August 2026",
-        details: "GPA: 3.96/4.00 • Summa Cum Laude",
-    },
+const earlier = [
     {
         logo: dumbways,
-        institution: "Dumbways",
-        location: "Online | South Tangerang, Indonesia",
-        degree: "Fullstack Developer",
-        duration: "November 2020 - January 2021",
-        details: "Online Coding Bootcamp",
+        title: "Fullstack Developer Bootcamp",
+        place: "Dumbways",
+        duration: "November 2020 to January 2021",
     },
     {
-        logo: bakal,
-        institution: "SMK Negeri Bantarkalong",
-        location: "Tasikmalaya, Indonesia",
-        degree: "Software Engineering",
-        duration: "July 2017 - July 2020",
-        details: "Vocational High School",
+        logo: bantarkalong,
+        title: "Software Engineering",
+        place: "SMK Negeri Bantarkalong",
+        duration: "July 2017 to July 2020",
     },
 ];
 ---
 
-<section id="education" style="scroll-margin-top: 18px;">
-    <div class="mx-auto max-w-4xl py-12 px-6 space-y-4">
-        <AnimatedContent client:load>
-            <h2
-                class="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl mb-8 text-center"
+<section
+    id="education"
+    class="mx-auto max-w-[1200px] scroll-mt-10 px-6 py-16 md:py-28"
+>
+    <h2
+        class="font-display mb-10 text-[clamp(2.25rem,5vw,3.75rem)] leading-none font-bold tracking-[-0.03em]"
+    >
+        Where I studied
+    </h2>
+    <div class="grid gap-5 md:grid-cols-2">
+        <article
+            class="flex flex-col gap-3 rounded-[2rem] bg-[#FFD35C] p-7 text-[#2A2003] md:p-9"
+        >
+            <div class="mb-3 grid h-24 w-fit place-items-center rounded-2xl bg-white px-5">
+                <Image src={binus} alt="BINUS University" height={144} class="h-[72px] w-auto" />
+            </div>
+            <h3
+                class="font-display text-4xl leading-none font-bold tracking-[-0.025em] text-balance"
             >
-                Where I've Studied 🎓
-            </h2>
-        </AnimatedContent>
-        <div class="grid md:grid-cols-2 gap-8">
+                Summa Cum Laude, 3.96 GPA
+            </h3>
+            <p class="text-lg leading-normal">
+                Bachelor of Information Systems, BINUS University. June 2022 to
+                August 2026.
+            </p>
+        </article>
+        <div
+            class="flex flex-col justify-center gap-7 rounded-[2rem] bg-[#EEF1F0] p-7 md:p-9 dark:bg-[#1B2624]"
+        >
             {
-                education.map((edu) => (
-                    <AnimatedContent client:load>
-                        <SpotlightCard
-                            spotlightColor="rgba(0, 229, 255, 0.2)"
-                            client:load
-                            className="h-full"
-                        >
-                            <div>
-                                <div class="px-4 w-fit py-2 dark:bg-white backdrop-blur-sm border rounded-xl text-lg flex items-center justify-center mb-4">
-                                    <Image
-                                        src={edu.logo}
-                                        alt={edu.institution}
-                                        class="h-24 w-auto"
-                                    />
-                                </div>
-                                <div class="flex flex-col space-y-1.5 pb-6">
-                                    <h3 class="text-2xl font-semibold leading-none tracking-tight">
-                                        {edu.institution}
-                                    </h3>
-                                    <p class="text-sm text-muted-foreground">
-                                        {edu.degree} • {edu.duration} •{" "}
-                                        {edu.details}
-                                    </p>
-                                </div>
-                                <p class="text-sm text-muted-foreground">
-                                    {edu.location}
-                                </p>
-                            </div>
-                        </SpotlightCard>
-                    </AnimatedContent>
+                earlier.map((edu) => (
+                    <article class="flex items-center gap-5">
+                        <div class="grid size-24 shrink-0 place-items-center rounded-2xl bg-white">
+                            <Image
+                                src={edu.logo}
+                                alt=""
+                                height={144}
+                                class="h-[72px] w-auto"
+                            />
+                        </div>
+                        <div class="text-lg leading-normal">
+                            <h3 class="font-bold">{edu.title}</h3>
+                            <p>{edu.place}</p>
+                            <p>{edu.duration}</p>
+                        </div>
+                    </article>
                 ))
             }
         </div>

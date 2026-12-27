@@ -7,7 +7,7 @@ import { motion, AnimatePresence } from "framer-motion";
 
 const navItems = [
     { href: "/", label: "Home" },
-    { href: "/#experience", label: "Experience" },
+    { href: "/#experience", label: "Work" },
     { href: "/#skills", label: "Skills" },
     { href: "/#education", label: "Education" },
     { href: "/#contact", label: "Contact" },
@@ -39,7 +39,7 @@ export function MobileNav() {
                         animate={{ opacity: 1, x: 0 }}
                         exit={{ opacity: 0, x: "100%" }}
                         transition={{ type: "spring", damping: 25, stiffness: 200 }}
-                        className="fixed inset-0 z-50 flex flex-col dark:bg-gradient-to-br dark:bg-gray-900 bg-background shadow-2xl"
+                        className="fixed inset-0 z-50 flex h-dvh flex-col bg-background"
                     >
                         <motion.div
                             initial={{ opacity: 0, y: -20 }}
@@ -56,7 +56,7 @@ export function MobileNav() {
                             initial={{ opacity: 0 }}
                             animate={{ opacity: 1 }}
                             transition={{ delay: 0.2 }}
-                            className="flex flex-col gap-2 px-6 py-8 dark:bg-gradient-to-br dark:from-gray-900 dark:to-gray-800 bg-background shadow-2xl"
+                            className="flex flex-1 flex-col gap-2 bg-background px-6 py-8"
                         >
                             {navItems.map((item, index) => (
                                 <motion.a

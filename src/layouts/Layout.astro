@@ -9,6 +9,8 @@ const { title, description = "Muhammad Rydwan - Software Engineer Portfolio" } =
 
 import "../styles/global.css";
 import Header from "@/components/Header.astro";
+import Footer from "@/components/Footer.astro";
+import { Font } from "astro:assets";
 ---
 
 <!doctype html>
@@ -24,15 +26,17 @@ import Header from "@/components/Header.astro";
             type="text/css"
             href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css"
         />
+        <Font cssVariable="--font-bricolage" preload />
+        <Font cssVariable="--font-instrument" preload />
         <title>{title}</title>
     </head>
     <body
-        class="min-h-screen dark:bg-gradient-to-br dark:from-gray-900 dark:to-gray-700 font-sans antialiased
-           bg-background"
+        class="min-h-screen bg-background font-sans text-foreground antialiased"
     >
         <Header />
 
         <slot />
+        <Footer />
     </body>
     <script is:inline>
         function setDarkMode(document) {
