@@ -7,6 +7,8 @@ import vercel from '@astrojs/vercel';
 
 // https://astro.build/config
 export default defineConfig({
+  // Keep spaces at line breaks between inline elements (Astro 7 drops them by default)
+  compressHTML: true,
   vite: {
       plugins: [tailwindcss()]
 	},
