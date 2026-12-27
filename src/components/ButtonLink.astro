@@ -14,7 +14,7 @@ const { href, class: className, download, external } = Astro.props;
     target={external ? "_blank" : undefined}
     rel={external ? "noopener noreferrer" : undefined}
     class:list={[
-        "inline-flex min-h-12 items-center rounded-full border-[1.5px] px-6 font-semibold transition-opacity hover:opacity-80",
+        "inline-flex min-h-12 items-center rounded-full border-[1.5px] px-6 font-semibold transition duration-200 hover:opacity-80 motion-safe:active:scale-95",
         className,
     ]}
 >

@@ -29,6 +29,32 @@ import { Font } from "astro:assets";
         <Font cssVariable="--font-bricolage" preload />
         <Font cssVariable="--font-instrument" preload />
         <title>{title}</title>
+        <slot name="head" />
+        <script is:inline>
+            // On the home page, name only the image of the project being opened
+            // or left, so it can travel to and from that project's page.
+            (() => {
+                const nameImage = (url) => {
+                    for (const image of document.querySelectorAll("[data-project]")) {
+                        const box = image.getBoundingClientRect();
+                        const visible = box.bottom > 0 && box.top < innerHeight;
+                        const path = url && new URL(url).pathname.replace(/\/?$/, "/");
+                        image.classList.toggle(
+                            "project-image",
+                            visible && image.dataset.project === path,
+                        );
+                    }
+                };
+                addEventListener("pageswap", (event) => {
+                    if (event.viewTransition) nameImage(event.activation?.entry?.url);
+                });
+                addEventListener("pagereveal", (event) => {
+                    if (!event.viewTransition) return nameImage(null);
+                    nameImage(window.navigation?.activation?.from?.url);
+                    event.viewTransition.finished.finally(() => nameImage(null));
+                });
+            })();
+        </script>
     </head>
     <body
         class="min-h-screen bg-background font-sans text-foreground antialiased"

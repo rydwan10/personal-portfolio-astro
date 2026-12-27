@@ -130,3 +130,87 @@
     @apply bg-background text-foreground;
   }
 }
+
+/* Page transitions: the project image travels between its panel and its page.
+   The script in Layout.astro names the image on the home page. */
+header {
+  view-transition-name: site-header;
+}
+
+.project-image {
+  view-transition-name: project-image;
+}
+
+::view-transition-group(project-image) {
+  animation-duration: 0.5s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Theme switch: ModeToggle reveals the new theme as a circle. */
+html[data-theme-switch] :is(header, .project-image) {
+  view-transition-name: none;
+}
+
+html[data-theme-switch]::view-transition-old(root),
+html[data-theme-switch]::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  /* Hero entrance, once per visit. */
+  @keyframes hero-line {
+    from {
+      transform: translateY(115%);
+    }
+  }
+
+  @keyframes hero-rise {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+  }
+
+  .hero-intro .hero-word > span {
+    animation: hero-line 0.55s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    animation-delay: calc(var(--line, 0) * 90ms);
+  }
+
+  .hero-intro .hero-rise {
+    animation: hero-rise 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.25s backwards;
+  }
+
+  .hero-intro .hero-portrait {
+    animation-delay: 0.4s;
+  }
+
+  /* Project panels pin under the header and stack, when a whole panel fits. */
+  @media (min-width: 1024px) and (min-height: 740px) {
+    .project-stack {
+      display: grid;
+      grid-auto-rows: 1fr;
+    }
+
+    .project-panel {
+      position: sticky;
+      top: calc(5rem + var(--i) * 0.75rem);
+    }
+  }
+}
+
+/* Each word is masked by its box; the padding keeps descenders visible. */
+.hero-word {
+  display: inline-block;
+  overflow: hidden;
+  padding: 0.12em 0.06em 0.22em;
+  margin: -0.12em -0.06em -0.22em;
+}
+
+.hero-word > span {
+  display: inline-block;
+}

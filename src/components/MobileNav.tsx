@@ -1,7 +1,6 @@
 import * as React from "react";
 import { Menu, X } from "lucide-react";
 import { Button } from "./ui/button";
-import { ThemeToggle } from "./ThemeToggle";
 import { ModeToggle } from "./ModeToggla";
 import { motion, AnimatePresence } from "framer-motion";
 
