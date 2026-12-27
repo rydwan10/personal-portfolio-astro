@@ -69,13 +69,14 @@ const experiences = [
 <section
     id="experience"
     aria-label="Work"
-    class="mx-auto flex max-w-[1200px] scroll-mt-20 flex-col gap-5 px-6"
+    class="project-stack mx-auto flex max-w-[1200px] scroll-mt-20 flex-col gap-5 px-6"
 >
     {
         experiences.map((exp, i) => (
             <article
+                style={`--i: ${i}`}
                 class:list={[
-                    "grid overflow-hidden rounded-[2rem] md:min-h-[500px]",
+                    "project-panel grid overflow-hidden rounded-[2rem] md:min-h-[500px]",
                     exp.wide
                         ? "md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]"
                         : "md:grid-cols-2",
@@ -109,6 +110,7 @@ const experiences = [
                 >
                     <Image
                         src={exp.image}
+                        data-project={exp.url}
                         alt={exp.alt}
                         loading={i === 0 ? "eager" : "lazy"}
                         class={exp.imageClass}
@@ -118,3 +120,23 @@ const experiences = [
         ))
     }
 </section>
+
+<script>
+    // A pinned panel can cover the link a keyboard user has just reached, so
+    // scroll back to where that panel is on top.
+    const stack = document.querySelector<HTMLElement>(".project-stack");
+    stack?.addEventListener("focusin", ({ target }) => {
+        const link = target as HTMLElement;
+        const panel = link.closest<HTMLElement>(".project-panel");
+        if (!panel || !link.matches(":focus-visible")) return;
+        const style = getComputedStyle(panel);
+        if (style.position !== "sticky") return;
+        const index = [...stack.children].indexOf(panel);
+        const step =
+            panel.offsetHeight + parseFloat(getComputedStyle(stack).rowGap);
+        const stackTop = stack.getBoundingClientRect().top + window.scrollY;
+        window.scrollTo({
+            top: stackTop + index * step - parseFloat(style.top),
+        });
+    });
+</script>

@@ -2,23 +2,34 @@
 import { Image } from "astro:assets";
 import ButtonLink from "./ButtonLink.astro";
 import rydwan from "@/images/rydwan.png";
+
+const headline = "Mobile apps for trading, crypto and classrooms.";
 ---
 
 <section
+    id="hero"
     class="mx-auto flex max-w-[1200px] flex-wrap items-end gap-x-14 gap-y-10 px-6 pt-12 pb-14 md:pt-24 md:pb-20"
 >
     <div class="flex min-w-0 flex-[999_1_min(100%,560px)] flex-col gap-7">
         <h1
             class="font-display text-[clamp(2.75rem,8vw,6.5rem)] leading-[0.94] font-bold tracking-[-0.04em] text-balance"
         >
-            Mobile apps for trading, crypto and classrooms.
+            {
+                headline.split(" ").map((word) => (
+                    <>
+                        <span class="hero-word">
+                            <span>{word}</span>
+                        </span>{" "}
+                    </>
+                ))
+            }
         </h1>
-        <p class="max-w-[50ch] text-xl leading-normal">
+        <p class="hero-rise max-w-[50ch] text-xl leading-normal">
             I'm Rydwan, a Senior Software Engineer. I take Flutter apps from
             first feature to store release, with 5+ years across mobile and
             full-stack work.
         </p>
-        <div class="flex flex-wrap gap-3">
+        <div class="hero-rise flex flex-wrap gap-3">
             <ButtonLink
                 href="mailto:rydwan.dev@gmail.com"
                 class="border-foreground bg-foreground text-background"
@@ -35,6 +46,29 @@ import rydwan from "@/images/rydwan.png";
         src={rydwan}
         alt="Portrait of Muhammad Rydwan"
         loading="eager"
-        class="aspect-[4/5] w-full max-w-[300px] flex-[1_1_240px] rounded-[2rem] object-cover"
+        class="hero-rise hero-portrait aspect-[4/5] w-full max-w-[300px] flex-[1_1_240px] rounded-[2rem] object-cover"
     />
 </section>
+
+<script is:inline>
+    // Play the entrance once per visit, one headline line after another.
+    (() => {
+        try {
+            if (sessionStorage.getItem("hero-intro")) return;
+            sessionStorage.setItem("hero-intro", "played");
+        } catch {
+            return;
+        }
+        const hero = document.getElementById("hero");
+        let line = -1;
+        let top = -Infinity;
+        for (const word of hero.querySelectorAll(".hero-word")) {
+            if (word.offsetTop > top + 4) {
+                line += 1;
+                top = word.offsetTop;
+            }
+            word.style.setProperty("--line", line);
+        }
+        hero.classList.add("hero-intro");
+    })();
+</script>

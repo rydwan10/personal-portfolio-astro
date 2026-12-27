@@ -7,6 +7,8 @@ import Education from "../components/Education.astro";
 ---
 
 <Layout title="Muhammad Rydwan - Senior Software Engineer (Mobile)">
+    {/* Wait for the panels before first paint, so page transitions can find them. */}
+    <link slot="head" rel="expect" href="#education" blocking="render" />
     <main>
         <Hero />
         <Experience />
