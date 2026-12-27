@@ -1,152 +1,92 @@
 ---
-import SpotlightCard from "@/bits/SpotlightCard/SpotlightCard";
-import { Card, CardHeader, CardTitle, CardContent } from "./ui/card";
-import AnimatedContent from "@/bits/AnimatedContent/AnimatedContent";
+import BrandIcon from "./BrandIcon.astro";
 
-const skillCategories = [
+// `icon` is a devicon class; `brand` is for logos devicon does not include.
+const groups: {
+    name: string;
+    skills: { name: string; icon?: string; brand?: "keycloak" | "googleplay" | "appstore" }[];
+}[] = [
     {
-        name: "Frontend Development",
+        name: "Mobile",
         skills: [
-            {
-                name: "Flutter",
-                icon: "devicon-flutter-plain colored mr-2 text-xl",
-            },
-            {
-                name: "React.js",
-                icon: "devicon-react-original colored mr-2 text-xl",
-            },
-            {
-                name: "Angular",
-                icon: "devicon-angularjs-plain colored mr-2 text-xl",
-            },
-            {
-                name: "Swift",
-                icon: "devicon-swift-plain colored mr-2 text-xl",
-            },
-            {
-                name: "Node.js",
-                icon: "devicon-nodejs-plain colored mr-2 text-xl",
-            },
-            {
-                name: "TypeScript",
-                icon: "devicon-typescript-original colored mr-2 text-xl",
-            },
-            {
-                name: "Tailwind CSS",
-                icon: "devicon-tailwindcss-plain colored mr-2 text-xl",
-            },
-            {
-                name: "HTML/CSS",
-                icon: "devicon-html5-plain colored mr-2 text-xl",
-            },
+            { name: "Flutter", icon: "devicon-flutter-plain" },
+            { name: "Dart", icon: "devicon-dart-plain" },
+            { name: "Kotlin", icon: "devicon-kotlin-plain" },
+            { name: "Jetpack Compose", icon: "devicon-jetpackcompose-plain" },
+            { name: "SwiftUI", icon: "devicon-swift-plain" },
         ],
     },
     {
-        name: "Backend Development",
+        name: "Backend and web",
         skills: [
-            {
-                name: "ASP.NET Core",
-                icon: "devicon-dotnetcore-plain colored mr-2 text-xl",
-            },
-            {
-                name: "Node.js",
-                icon: "devicon-nodejs-plain colored mr-2 text-xl",
-            },
-            { name: "SQL", icon: "devicon-mysql-plain colored mr-2 text-xl" },
-            {
-                name: "MongoDB",
-                icon: "devicon-mongodb-plain colored mr-2 text-xl",
-            },
-            {
-                name: "NestJS",
-                icon: "devicon-nestjs-plain colored mr-2 text-xl",
-            },
+            { name: "ASP.NET Core", icon: "devicon-dotnetcore-plain" },
+            { name: "Node.js", icon: "devicon-nodejs-plain" },
+            { name: "Django", icon: "devicon-django-plain" },
+            { name: "React", icon: "devicon-react-original" },
+            { name: "Angular", icon: "devicon-angularjs-plain" },
+            { name: "TypeScript", icon: "devicon-typescript-plain" },
+            { name: "MySQL", icon: "devicon-mysql-original" },
         ],
     },
     {
-        name: "Tools & Technologies",
+        name: "Cloud and delivery",
         skills: [
-            { name: "Git", icon: "devicon-git-plain colored mr-2 text-xl" },
-            {
-                name: "Docker",
-                icon: "devicon-docker-plain colored mr-2 text-xl",
-            },
-            { name: "Figma", icon: "devicon-figma-plain colored mr-2 text-xl" },
-            { name: "Jira", icon: "devicon-jira-plain colored mr-2 text-xl" },
-            {
-                name: "Postman",
-                icon: "devicon-postman-plain colored mr-2 text-xl",
-            },
-            {
-                name: "VSCode",
-                icon: "devicon-vscode-plain colored mr-2 text-xl",
-            },
-            { name: "Xcode", icon: "devicon-xcode-plain colored mr-2 text-xl" },
-            {
-                name: "Android Studio",
-                icon: "devicon-androidstudio-plain colored mr-2 text-xl",
-            },
-            { name: "Figma", icon: "devicon-figma-plain colored mr-2 text-xl" },
+            { name: "Azure", icon: "devicon-azure-plain" },
+            { name: "Azure DevOps", icon: "devicon-azuredevops-plain" },
+            { name: "Firebase", icon: "devicon-firebase-plain" },
+            { name: "Keycloak", brand: "keycloak" },
+            { name: "App Store Connect", brand: "appstore" },
+            { name: "Google Play Console", brand: "googleplay" },
         ],
     },
     {
-        name: "Soft Skills",
+        name: "Tools",
         skills: [
-            { name: "Team Leadership", icon: "text-xl" },
-            { name: "Problem Solving", icon: "text-xl" },
-            { name: "Communication", icon: "text-xl" },
-            { name: "Agile Methodologies", icon: "text-xl" },
-        ],
-    },
-    {
-        name: "Languages",
-        skills: [
-            { name: "Indonesian", icon: "text-xl" },
-            { name: "English", icon: "text-xl" },
+            { name: "Git", icon: "devicon-git-plain" },
+            { name: "GitLab", icon: "devicon-gitlab-plain" },
+            { name: "Postman", icon: "devicon-postman-plain" },
+            { name: "Figma", icon: "devicon-figma-plain" },
+            { name: "Jira", icon: "devicon-jira-plain" },
+            { name: "Xcode", icon: "devicon-xcode-plain" },
+            { name: "Android Studio", icon: "devicon-androidstudio-plain" },
         ],
     },
 ];
 ---
 
-<section id="skills" style="scroll-margin-top: 18px;">
-    <div class="mx-auto max-w-4xl py-12 px-6 space-y-4">
-        <AnimatedContent client:load>
-            <h2
-                class="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl mb-8 text-center"
-            >
-                What I Can Do 💻
-            </h2>
-        </AnimatedContent>
-        <div class="grid gap-6 md:grid-cols-2">
-            {
-                skillCategories.map((category) => (
-                    <AnimatedContent client:load>
-                        <SpotlightCard
-                            client:load
-                            spotlightColor="rgba(0, 229, 255, 0.2)"
-                            className="h-full"
-                        >
-                            <div class="h-full">
-                                <div class="mb-4">
-                                    <h3 class="text-2xl font-semibold">
-                                        {category.name}
-                                    </h3>
-                                </div>
-                                <div>
-                                    <div class="flex flex-wrap gap-2">
-                                        {category.skills.map((skill: any) => (
-                                            <span class="inline-flex items-center rounded-full border px-3 py-1 text-sm font-medium bg-secondary text-secondary-foreground">
-                                                <i class={skill.icon} />
-                                                {skill.name}
-                                            </span>
-                                        ))}
-                                    </div>
-                                </div>
-                            </div>
-                        </SpotlightCard>
-                    </AnimatedContent>
-                ))
-            }
-        </div>
+<section
+    id="skills"
+    class="mx-auto max-w-[1200px] scroll-mt-10 px-6 pt-16 md:pt-28"
+>
+    <h2
+        class="font-display mb-10 text-[clamp(2.25rem,5vw,3.75rem)] leading-none font-bold tracking-[-0.03em]"
+    >
+        What I work with
+    </h2>
+    <div class="grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+        {
+            groups.map((group) => (
+                <div>
+                    <h3 class="mb-4 text-xl font-bold">{group.name}</h3>
+                    <ul class="grid grid-cols-2 gap-3 sm:grid-cols-1">
+                        {group.skills.map((skill) => (
+                            <li class="flex items-center gap-3 text-[17px]">
+                                <span
+                                    aria-hidden="true"
+                                    class="grid size-10 shrink-0 place-items-center rounded-xl border border-black/10 bg-white text-[22px] leading-none"
+                                >
+                                    {skill.brand ? (
+                                        <BrandIcon name={skill.brand} />
+                                    ) : (
+                                        <i class:list={[skill.icon, "colored"]} />
+                                    )}
+                                </span>
+                                {skill.name}
+                            </li>
+                        ))}
+                    </ul>
+                </div>
+            ))
+        }
     </div>
 </section>

@@ -1,285 +1,120 @@
 ---
-import SpotlightCard from "@/bits/SpotlightCard/SpotlightCard";
-import AnimatedContent from "@/bits/AnimatedContent/AnimatedContent";
-import { Button } from "./ui/button";
-import { ArrowRight, FileDown } from "lucide-react";
 import { Image } from "astro:assets";
-import IcDevstack from "@/images/react_svg/ic_devstack";
-import IcRekuDark from "@/images/react_svg/ic_reku_dark";
-import IcRekuLight from "@/images/react_svg/ic_reku_light";
-import IcBnisDark from "@/images/react_svg/ic_bnis_dark";
-import IcBnisLight from "@/images/react_svg/ic_bnis_light";
-import IcAndalDark from "@/images/react_svg/ic_andal_dark";
-import IcAndalLight from "@/images/react_svg/ic_andal_light";
+import educator from "@/images/educator_hero.webp";
+import bions from "@/images/bions.png";
+import reku from "@/images/reku_hero.png";
+import andal from "@/images/andal_hero.png";
 
 const experiences = [
     {
-        lightLogo: IcDevstack,
-        darkLogo: IcDevstack,
-        techStack: [
-            {
-                name: "Flutter",
-                icon: "devicon-flutter-plain colored mr-2 text-xl",
-            },
-            {
-                name: "Dart",
-                icon: "devicon-dart-plain colored mr-2 text-xl",
-            },
-            {
-                name: ".NET",
-                icon: "devicon-dotnetcore-plain colored mr-2 text-xl",
-            },
-            {
-                name: "Azure",
-                icon: "devicon-azure-plain colored mr-2 text-xl",
-            },
-            {
-                name: "Azure DevOps",
-                icon: "devicon-azuredevops-plain colored mr-2 text-xl",
-            },
-            {
-                name: "Firebase",
-                icon: "devicon-firebase-plain colored mr-2 text-xl",
-            },
-            {
-                name: "Git",
-                icon: "devicon-git-plain colored mr-2 text-xl",
-            },
-        ],
         company: "DevStack",
-        companyUrl: "https://devstack.com.au/",
         role: "Senior Software Engineer (Mobile)",
-        duration: "November 2025 - Present",
-        location: "Remote (Australia-based company)",
-        achievements: [
-            "Embedded with an Australian education client to build and ship Flutter Educator and Parent apps on a .NET backend.",
-            "Designed and implemented the push notification architecture end to end with .NET and Firebase Cloud Messaging.",
-            "Built and maintained iOS and Android release pipelines in Azure DevOps and defined the team's release strategy.",
-            "Led the apps' first App Store and Google Play launches.",
-        ],
-        role_url: "/devstack_role/",
+        duration: "November 2025 to now, remote",
+        summary:
+            "Building Educator and Parent apps for an Australian education client. I designed the push notification architecture and led the first store launches.",
+        tech: "Flutter, .NET, Azure DevOps, Firebase, Keycloak",
+        url: "/devstack_role/",
+        image: educator,
+        alt: "Educator app on two phones, showing its welcome and home screens",
+        panel: "bg-[#2B3FE0] text-white",
+        media: "items-center p-6 pt-0 md:p-8 md:pl-0",
+        imageClass: "w-full rounded-2xl",
+        wide: true,
     },
     {
-        lightLogo: IcBnisLight,
-        darkLogo: IcBnisDark,
-        techStack: [
-            {
-                name: "Flutter",
-                icon: "devicon-flutter-plain colored mr-2 text-xl",
-            },
-            {
-                name: "Dart",
-                icon: "devicon-dart-plain colored mr-2 text-xl",
-            },
-            {
-                name: "Git",
-                icon: "devicon-git-plain colored mr-2 text-xl",
-            },
-            {
-                name: "GitLab",
-                icon: "devicon-gitlab-plain colored mr-2 text-xl",
-            },
-            {
-                name: "Swift",
-                icon: "devicon-swift-plain colored mr-2 text-xl",
-            },
-            {
-                name: "Kotlin",
-                icon: "devicon-kotlin-plain colored mr-2 text-xl",
-            },
-            {
-                name: "Firebase",
-                icon: "devicon-firebase-plain colored mr-2 text-xl",
-            },
-        ],
-        company: "PT BNI Sekuritas",
-        companyUrl: "https://www.bnisekuritas.co.id/",
+        company: "BNI Sekuritas",
         role: "Lead Mobile Developer",
-        duration: "September 2024 - October 2025",
-        location: "South Jakarta, Indonesia",
-        achievements: [
-            "Led a team of mobile developers building the new version of the BIONS stock trading application with Flutter, ensuring performance and scalability on iOS and Android.",
-            "Designed and implemented user-centric interfaces, collaborating closely with the design and product teams.",
-            "Integrated third-party security SDKs to safeguard sensitive financial data.",
-            "Streamlined backend communication through secure and efficient API integrations.",
-            "Mentored and guided team members and reviewed code on GitLab.",
-        ],
-        role_url: "/bnis_role/",
+        duration: "September 2024 to October 2025",
+        summary:
+            "Led the mobile team rebuilding BIONS, a stock trading app, and integrated security SDKs that protect financial data.",
+        tech: "Flutter, Swift, Kotlin, GitLab",
+        url: "/bnis_role/",
+        image: bions,
+        alt: "BIONS stock trading app on two phones",
+        panel: "bg-[#0B5D5B] text-white",
+        media: "items-center px-3 pb-6 md:py-6",
+        imageClass: "w-full max-w-[560px]",
     },
     {
-        lightLogo: IcRekuLight,
-        darkLogo: IcRekuDark,
-        techStack: [
-            {
-                name: "Flutter",
-                icon: "devicon-flutter-plain colored mr-2 text-xl",
-            },
-            {
-                name: "Dart",
-                icon: "devicon-dart-plain colored mr-2 text-xl",
-            },
-            {
-                name: "Git",
-                icon: "devicon-git-plain colored mr-2 text-xl",
-            },
-            {
-                name: "GitHub",
-                icon: "devicon-github-plain colored mr-2 text-xl",
-            },
-            {
-                name: "Swift",
-                icon: "devicon-swift-plain colored mr-2 text-xl",
-            },
-            {
-                name: "Kotlin",
-                icon: "devicon-kotlin-plain colored mr-2 text-xl",
-            },
-            {
-                name: "Firebase",
-                icon: "devicon-firebase-plain colored mr-2 text-xl",
-            },
-        ],
-        company: "Reku.id",
-        companyUrl: "https://reku.id/",
+        company: "Reku",
         role: "Mobile Developer",
-        duration: "August 2022 - June 2024",
-        location: "South Jakarta, Indonesia",
-        achievements: [
-            "Engineered a crypto trading platform using Flutter, ensuring performance and scalability on iOS and Android.",
-            "Designed and implemented intuitive user interfaces, collaborating closely with the design team.",
-            "Collaborated with the product team to integrate business logic and align features with business goals.",
-            "Integrated secure and efficient APIs for seamless backend communication.",
-            "Improved project structure and existing code quality with cross-functional teams, resulting in a faster release cycle.",
-        ],
-        role_url: "/reku_role/",
+        duration: "August 2022 to June 2024",
+        summary:
+            "Engineered a crypto trading platform for iOS and Android, and restructured the codebase so the team could release faster.",
+        tech: "Flutter, Swift, Kotlin, Firebase",
+        url: "/reku_role/",
+        image: reku,
+        alt: "Reku crypto app showing a Bitcoin price chart",
+        panel: "bg-[#171613] text-white dark:bg-[#24221D]",
+        media: "items-end pt-4 md:pt-10",
+        imageClass: "w-4/5 max-w-[420px]",
     },
     {
-        lightLogo: IcAndalLight,
-        darkLogo: IcAndalDark,
-        techStack: [
-            {
-                name: "C#",
-                icon: "devicon-csharp-plain colored mr-2 text-xl",
-            },
-            {
-                name: "ASP.NET Core",
-                icon: "devicon-dotnetcore-plain colored mr-2 text-xl",
-            },
-            {
-                name: "TypeScript",
-                icon: "devicon-typescript-original colored mr-2 text-xl",
-            },
-            {
-                name: "Angular",
-                icon: "devicon-angularjs-plain colored mr-2 text-xl",
-            },
-            {
-                name: "Git",
-                icon: "devicon-git-plain colored mr-2 text-xl",
-            },
-            {
-                name: "Azure",
-                icon: "devicon-azure-plain colored mr-2 text-xl",
-            },
-            {
-                name: "PostgreSQL",
-                icon: "devicon-postgresql-plain colored mr-2 text-xl",
-            },
-            {
-                name: "Apache Kafka",
-                icon: "devicon-apachekafka-plain  mr-2 text-xl",
-            },
-        ],
-        company: "Andal Software Sejahtera",
-        companyUrl: "https://andalsoftware.com/",
+        company: "Andal Software",
         role: "Fullstack Developer",
-        duration: "February 2021 - August 2022",
-        location: "Central Jakarta, Indonesia",
-        achievements: [
-            "Developed and maintained backend services using ASP.NET Core API, ensuring robust and scalable server-side logic.",
-            "Built and optimized front-end components using Angular 10, integrating business logic with the backend.",
-            "Collaborated with a cross-functional team to integrate and enhance features across the platform.",
-            "Participated in code reviews, debugging, and performance optimization.",
-        ],
-        role_url: "/andal_role/",
+        duration: "February 2021 to August 2022",
+        summary:
+            "Built backend services and Angular front ends for Andal Kharisma, a web-based HR platform.",
+        tech: "ASP.NET Core, Angular, TypeScript, PostgreSQL",
+        url: "/andal_role/",
+        image: andal,
+        alt: "Andal Kharisma HR dashboard",
+        panel: "bg-[#DDEEDF] text-[#12301C]",
+        media: "items-center px-3 pb-4 md:pt-8",
+        imageClass: "w-full max-w-[560px]",
     },
 ];
 ---
 
-<section id="experience" style="scroll-margin-top: 18px;">
-    <div class="mx-auto max-w-4xl py-12 px-6 space-y-4">
-        <AnimatedContent client:load>
-            <h2
-                class="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl mb-8 text-center"
+<section
+    id="experience"
+    aria-label="Work"
+    class="mx-auto flex max-w-[1200px] scroll-mt-20 flex-col gap-5 px-6"
+>
+    {
+        experiences.map((exp, i) => (
+            <article
+                class:list={[
+                    "grid overflow-hidden rounded-[2rem] md:min-h-[500px]",
+                    exp.wide
+                        ? "md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]"
+                        : "md:grid-cols-2",
+                    exp.panel,
+                ]}
             >
-                Where I've Worked 💼
-            </h2>
-        </AnimatedContent>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {
-                experiences.map((exp, idx) => (
-                    <AnimatedContent client:load>
-                        <SpotlightCard
-                            spotlightColor="rgba(0, 229, 255, 0.2)"
-                            client:load
-                            className="h-full p-4"
-                        >
-                            <div>
-                                <div class="flex flex-col space-y-1.5 pb-6">
-                                    <a
-                                        href={exp.companyUrl}
-                                        target="_blank"
-                                        class="w-fit"
-                                    >
-                                        <div class="flex items-center gap-2 mb-2">
-                                            <div class="dark:hidden">
-                                                <exp.lightLogo className="w-32" />
-                                            </div>
-                                            <div class="hidden dark:block">
-                                                <exp.darkLogo className="w-32" />
-                                            </div>
-                                        </div>
-                                    </a>
-                                    <h3 class="text-2xl font-semibold leading-none tracking-tight">
-                                        {exp.role}
-                                    </h3>
-                                    <p class="text-sm text-muted-foreground">
-                                        {exp.company} • {exp.duration} •{" "}
-                                        {exp.location}
-                                    </p>
-                                    <div class="flex flex-wrap gap-2 mt-2">
-                                        {exp.techStack.map((skill) => (
-                                            <span class="inline-flex items-center rounded-full border px-3 py-1 text-sm font-medium bg-secondary text-secondary-foreground">
-                                                <i class={skill.icon} />
-                                                {skill.name}
-                                            </span>
-                                        ))}
-                                    </div>
-                                </div>
-                                {/* <div class="p-0">
-                                    <ul class="list-disc space-y-2 pl-4 text-sm text-muted-foreground">
-                                        {exp.achievements.map((achievement) => (
-                                            <li>{achievement}</li>
-                                        ))}
-                                    </ul>
-                                </div> */}
-
-                                <div class="flex justify-end mt-4">
-                                    <Button
-                                        variant="outline"
-                                        className="bg-white/50 backdrop-blur-none cursor-pointer"
-                                    >
-                                        <a href={exp.role_url}>
-                                            What i do in this role?
-                                        </a>
-                                        <ArrowRight />
-                                    </Button>
-                                </div>
-                            </div>
-                        </SpotlightCard>
-                    </AnimatedContent>
-                ))
-            }
-        </div>
-    </div>
+                <div class="flex flex-col justify-center gap-4 p-7 md:p-12 lg:p-16">
+                    <p class="font-semibold">{exp.duration}</p>
+                    <h2 class="font-display text-[clamp(2.1rem,4.4vw,3.5rem)] leading-none font-bold tracking-[-0.025em]">
+                        {exp.company}
+                    </h2>
+                    <p class="text-xl font-semibold">{exp.role}</p>
+                    <p class="max-w-[46ch] text-lg leading-relaxed">
+                        {exp.summary}
+                    </p>
+                    <p class="text-[15px] font-semibold">{exp.tech}</p>
+                    <a
+                        href={exp.url}
+                        aria-label={`More about my work at ${exp.company}`}
+                        class="inline-flex min-h-11 w-fit items-center font-semibold underline decoration-2 underline-offset-[6px] hover:no-underline"
+                    >
+                        More about this role
+                    </a>
+                </div>
+                <div
+                    class:list={[
+                        "flex min-w-0 justify-center",
+                        exp.media,
+                        i % 2 === 1 && "md:order-first",
+                    ]}
+                >
+                    <Image
+                        src={exp.image}
+                        alt={exp.alt}
+                        loading={i === 0 ? "eager" : "lazy"}
+                        class={exp.imageClass}
+                    />
+                </div>
+            </article>
+        ))
+    }
 </section>

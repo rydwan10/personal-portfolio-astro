@@ -1,14 +1,24 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import { ArrowRight } from "lucide-react";
+import { Image } from "astro:assets";
+import educator from "@/images/educator_hero.webp";
 ---
 
 <Layout title="DevStack Role - Muhammad Rydwan">
+    <div class="mx-auto max-w-[1200px] px-6 pt-8">
+        <Image
+            loading="eager"
+            src={educator}
+            alt="Educator app on two phones, showing its welcome and home screens"
+            class="mx-auto w-full max-w-4xl rounded-[2rem] border"
+        />
+    </div>
     <div
-        class="flex flex-col md:flex-row justify-between items-center gap-6 mx-auto max-w-4xl px-4 pt-16"
+        class="flex flex-col md:flex-row justify-between items-center gap-6 mx-auto max-w-[1200px] px-6 pt-12"
     >
         <div class="text-center md:text-left">
-            <h2 class="text-3xl font-bold mb-4">Educator &amp; Parent Apps</h2>
+            <h2 class="font-display text-4xl font-bold tracking-tight mb-4">Educator &amp; Parent Apps</h2>
             <a
                 href="https://devstack.com.au"
                 class="text-xl font-semibold text-muted-foreground flex items-center justify-center md:justify-start gap-2"
@@ -44,8 +54,8 @@ import { ArrowRight } from "lucide-react";
                 </div>
         </div>
     </div>
-    <main class="mx-auto max-w-2xl px-4 py-16">
-        <h1 class="text-4xl font-bold mb-6">
+    <main class="mx-auto max-w-2xl px-6 py-16">
+        <h1 class="font-display text-4xl md:text-5xl font-bold tracking-tight mb-6">
             DevStack: My Role & Contributions
         </h1>
         <p class="mb-6 text-lg text-muted-foreground">

@@ -1,10 +1,35 @@
-<footer class="border-t py-6 md:py-0">
-    <div
-        class="mx-auto max-w-4xl py-12 px-4 sm:px-8 md:px-12 lg:px-24 space-y-4"
-    >
-        <p class="text-center text-sm leading-loose text-muted-foreground">
-            Built with Astro and Shadcn UI. © {new Date().getFullYear()} Muhammad
-            Rydwan. All rights reserved.
+---
+import ButtonLink from "./ButtonLink.astro";
+---
+
+<footer id="contact" class="bg-[#0E1B1A] text-white dark:bg-[#1B2624]">
+    <div class="mx-auto max-w-[1200px] px-6 pt-16 pb-8 md:pt-20">
+        <div class="flex flex-wrap items-center justify-between gap-7">
+            <h2
+                class="font-display text-[clamp(2.5rem,6vw,4.75rem)] leading-none font-bold tracking-[-0.035em]"
+            >
+                Let's build something.
+            </h2>
+            <div class="flex flex-wrap gap-3">
+                <ButtonLink
+                    href="mailto:rydwan.dev@gmail.com"
+                    class="border-[#FFD35C] bg-[#FFD35C] text-[#2A2003]"
+                    >Email me</ButtonLink
+                >
+                <ButtonLink
+                    href="https://linkedin.com/in/muhammad-rydwan/"
+                    external
+                    class="border-white">LinkedIn</ButtonLink
+                >
+                <ButtonLink
+                    href="https://github.com/rydwan10/"
+                    external
+                    class="border-white">GitHub</ButtonLink
+                >
+            </div>
+        </div>
+        <p class="mt-16 text-sm text-white/70">
+            © {new Date().getFullYear()} Muhammad Rydwan
         </p>
     </div>
 </footer>

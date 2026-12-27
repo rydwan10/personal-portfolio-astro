@@ -1,0 +1,22 @@
+---
+interface Props {
+    href: string;
+    class?: string;
+    download?: boolean;
+    external?: boolean;
+}
+const { href, class: className, download, external } = Astro.props;
+---
+
+<a
+    href={href}
+    download={download}
+    target={external ? "_blank" : undefined}
+    rel={external ? "noopener noreferrer" : undefined}
+    class:list={[
+        "inline-flex min-h-12 items-center rounded-full border-[1.5px] px-6 font-semibold transition-opacity hover:opacity-80",
+        className,
+    ]}
+>
+    <slot />
+</a>
